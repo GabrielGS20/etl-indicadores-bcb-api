@@ -1,0 +1,15 @@
+# Banco de dados gerado pelo ETL (recarregável pela API)
+data/*.db
+
+# Saídas geradas pela análise
+output/*.html
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistema / editores
+.DS_Store
+.vscode/
