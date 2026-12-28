@@ -74,6 +74,8 @@ projeto-integracao-api-etl/
 ├── src/
 │   ├── etl.py             # Extract -> Transform -> Load
 │   └── analise.py         # Indicadores derivados + relatório HTML
+├── tests/
+│   └── test_etl.py        # Testes unitários + smoke test (sem API ao vivo)
 └── output/                # relatorio.html (gerado, fora do Git)
 ```
 
@@ -95,6 +97,15 @@ python src/analise.py
 
 O ETL é **idempotente**: rodar de novo atualiza os mesmos registros
 (`INSERT OR REPLACE`), sem duplicar dados.
+
+## Testes
+
+Testes unitários das funções de transformação e um smoke test do pipeline
+(Transform → Load em SQLite em memória, com amostra fixa — sem chamar a API):
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 ## Principais resultados (jan/2022 – dez/2026)
 
