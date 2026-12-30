@@ -62,7 +62,7 @@ def main() -> None:
     ) * 100
     selic_mensal = (
         selic.set_index("data")["efetiva_12m"]
-        .resample("M")  # último valor de cada mês
+        .resample("ME")  # último valor de cada mês (alias "M" removido no pandas 3)
         .last()
         .dropna()
         .reset_index()
